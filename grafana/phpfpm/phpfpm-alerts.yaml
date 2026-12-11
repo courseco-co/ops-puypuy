@@ -1,0 +1,47 @@
+# PHP-FPM alert rules (Prometheus rule format).
+# Import in Grafana: Alerting > Alert rules > More > "Import to Grafana-managed rules",
+# pick the Victoria data source, then route the "team: ops" label (or the folder) to the
+# existing Slack contact point. The same file also runs as-is in vmalert.
+groups:
+  - name: php-fpm
+    interval: 1m
+    rules:
+      - alert: PHPFPMMaxChildrenReached
+        # FPM refused to start a new worker because pm.max_children was hit (dynamic/ondemand pools).
+        expr: increase(phpfpm_max_children_value[5m]) > 0
+        labels: {severity: warning, team: ops}
+        annotations:
+          summary: "PHP-FPM pool {{ $labels.pool }} on {{ $labels.host }} hit pm.max_children"
+          description: "{{ $value | humanize }} new max-children events in the last 5 minutes. Requests are waiting for a free worker. Check slow requests and consider raising pm.max_children if memory allows."
+
+      - alert: PHPFPMListenQueue
+        # Requests waiting for a worker at every sample for 5 minutes. Only reported for TCP listeners.
+        expr: min_over_time(phpfpm_listen_queue_value[5m]) > 0
+        labels: {severity: critical, team: ops}
+        annotations:
+          summary: "PHP-FPM pool {{ $labels.pool }} on {{ $labels.host }} has requests queueing"
+          description: "Listen queue has stayed above 0 for 5 minutes (now {{ $value }}). All workers are busy and requests are waiting."
+
+      - alert: PHPFPMNoIdleWorkers
+        # Saturation signal that works for unix-socket pools too, where the listen queue always reads 0.
+        expr: max_over_time(phpfpm_proc_idle_value{pm!="ondemand"}[5m]) == 0
+        labels: {severity: warning, team: ops}
+        annotations:
+          summary: "PHP-FPM pool {{ $labels.pool }} on {{ $labels.host }} has had no idle workers for 5 minutes"
+          description: "Every worker has been busy for 5 minutes. New requests wait or fail."
+
+      - alert: PHPFPMWorkersNearLimit
+        # Needs max_children set for the pool in puypuy's [PhpFPM*] section.
+        expr: max_over_time(phpfpm_proc_active_value[5m]) / phpfpm_max_children_config_value > 0.8
+        for: 5m
+        labels: {severity: warning, team: ops}
+        annotations:
+          summary: "PHP-FPM pool {{ $labels.pool }} on {{ $labels.host }} is above 80% of pm.max_children"
+          description: "Active workers reached {{ $value | humanizePercentage }} of pm.max_children."
+
+      - alert: PHPFPMStatusDown
+        expr: max_over_time(phpfpm_up_value[5m]) == 0
+        labels: {severity: critical, team: ops}
+        annotations:
+          summary: "PHP-FPM status for pool {{ $labels.pool }} on {{ $labels.host }} is unreadable"
+          description: "puypuy could not read the status page for 5 minutes. The pool may be down, or the status URL or pm.status_path is wrong."
