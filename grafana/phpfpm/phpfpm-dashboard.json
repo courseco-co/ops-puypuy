@@ -120,7 +120,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(phpfpm_proc_active_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\"})",
+          "expr": "sum(phpfpm_proc_active_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\", pool!=\"\"})",
           "legendFormat": "Active",
           "range": false,
           "instant": true,
@@ -132,7 +132,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(phpfpm_proc_idle_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\"})",
+          "expr": "sum(phpfpm_proc_idle_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\", pool!=\"\"})",
           "legendFormat": "Idle",
           "range": false,
           "instant": true,
@@ -196,7 +196,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(phpfpm_conns_per_sec_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\"})",
+          "expr": "sum(phpfpm_conns_per_sec_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\", pool!=\"\"})",
           "legendFormat": "",
           "range": false,
           "instant": true,
@@ -258,7 +258,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "count(phpfpm_up_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\"} == 0) or vector(0)",
+          "expr": "count(phpfpm_up_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\", pool!=\"\"} == 0) or vector(0)",
           "legendFormat": "",
           "range": false,
           "instant": true,
@@ -323,7 +323,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(phpfpm_listen_queue_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\"}) or vector(0)",
+          "expr": "sum(phpfpm_listen_queue_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\", pool!=\"\"}) or vector(0)",
           "legendFormat": "",
           "range": false,
           "instant": true,
@@ -388,7 +388,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(increase(phpfpm_max_children_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\"}[24h])) or vector(0)",
+          "expr": "sum(increase(phpfpm_max_children_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\", pool!=\"\"}[24h])) or vector(0)",
           "legendFormat": "",
           "range": false,
           "instant": true,
@@ -453,7 +453,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "max(phpfpm_proc_active_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\"} / phpfpm_max_children_config_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\"})",
+          "expr": "max(phpfpm_proc_active_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\", pool!=\"\"} / phpfpm_max_children_config_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\", pool!=\"\"})",
           "legendFormat": "",
           "range": false,
           "instant": true,
@@ -523,7 +523,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "max by (host, pool, pm) (phpfpm_up_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\"})",
+          "expr": "max by (host, pool, pm) (phpfpm_up_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\", pool!=\"\"})",
           "legendFormat": "",
           "range": false,
           "instant": true,
@@ -536,7 +536,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "max by (host, pool, pm) (phpfpm_proc_active_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\"})",
+          "expr": "max by (host, pool, pm) (phpfpm_proc_active_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\", pool!=\"\"})",
           "legendFormat": "",
           "range": false,
           "instant": true,
@@ -549,7 +549,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "max by (host, pool, pm) (phpfpm_proc_idle_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\"})",
+          "expr": "max by (host, pool, pm) (phpfpm_proc_idle_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\", pool!=\"\"})",
           "legendFormat": "",
           "range": false,
           "instant": true,
@@ -562,7 +562,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "max by (host, pool, pm) (phpfpm_proc_total_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\"})",
+          "expr": "max by (host, pool, pm) (phpfpm_proc_total_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\", pool!=\"\"})",
           "legendFormat": "",
           "range": false,
           "instant": true,
@@ -575,7 +575,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "max by (host, pool, pm) (phpfpm_max_children_config_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\"})",
+          "expr": "max by (host, pool, pm) (phpfpm_max_children_config_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\", pool!=\"\"})",
           "legendFormat": "",
           "range": false,
           "instant": true,
@@ -588,7 +588,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "max by (host, pool, pm) (phpfpm_proc_active_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\"} / phpfpm_max_children_config_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\"})",
+          "expr": "max by (host, pool, pm) (phpfpm_proc_active_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\", pool!=\"\"} / phpfpm_max_children_config_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\", pool!=\"\"})",
           "legendFormat": "",
           "range": false,
           "instant": true,
@@ -601,7 +601,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "max by (host, pool, pm) (phpfpm_listen_queue_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\"})",
+          "expr": "max by (host, pool, pm) (phpfpm_listen_queue_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\", pool!=\"\"})",
           "legendFormat": "",
           "range": false,
           "instant": true,
@@ -614,7 +614,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "max by (host, pool, pm) (increase(phpfpm_max_children_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\"}[24h]))",
+          "expr": "max by (host, pool, pm) (increase(phpfpm_max_children_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\", pool!=\"\"}[24h]))",
           "legendFormat": "",
           "range": false,
           "instant": true,
@@ -627,7 +627,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "max by (host, pool, pm) (increase(phpfpm_slow_request_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\"}[24h]))",
+          "expr": "max by (host, pool, pm) (increase(phpfpm_slow_request_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\", pool!=\"\"}[24h]))",
           "legendFormat": "",
           "range": false,
           "instant": true,
@@ -791,7 +791,7 @@
                       "value": null
                     },
                     {
-                      "color": "transparent",
+                      "color": "text",
                       "value": 1
                     }
                   ]
@@ -817,7 +817,7 @@
                   "mode": "absolute",
                   "steps": [
                     {
-                      "color": "transparent",
+                      "color": "text",
                       "value": null
                     },
                     {
@@ -864,7 +864,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "label_replace(phpfpm_proc_active_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\"}, \"host\", \"$1\", \"host\", \"(.*?)\\\\.(ideabubble\\\\.net|sensestack\\\\.ie)\")",
+          "expr": "label_replace(phpfpm_proc_active_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\", pool!=\"\"}, \"host\", \"$1\", \"host\", \"(.*?)\\\\.(ideabubble\\\\.net|sensestack\\\\.ie)\")",
           "legendFormat": "{{host}} {{pool}} active",
           "range": true,
           "instant": false,
@@ -876,7 +876,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "label_replace(phpfpm_max_children_config_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\"}, \"host\", \"$1\", \"host\", \"(.*?)\\\\.(ideabubble\\\\.net|sensestack\\\\.ie)\")",
+          "expr": "label_replace(phpfpm_max_children_config_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\", pool!=\"\"}, \"host\", \"$1\", \"host\", \"(.*?)\\\\.(ideabubble\\\\.net|sensestack\\\\.ie)\")",
           "legendFormat": "{{host}} {{pool}} limit",
           "range": true,
           "instant": false,
@@ -968,7 +968,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "label_replace(phpfpm_proc_idle_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\"}, \"host\", \"$1\", \"host\", \"(.*?)\\\\.(ideabubble\\\\.net|sensestack\\\\.ie)\")",
+          "expr": "label_replace(phpfpm_proc_idle_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\", pool!=\"\"}, \"host\", \"$1\", \"host\", \"(.*?)\\\\.(ideabubble\\\\.net|sensestack\\\\.ie)\")",
           "legendFormat": "{{host}} {{pool}}",
           "range": true,
           "instant": false,
@@ -1037,7 +1037,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "label_replace(phpfpm_listen_queue_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\"}, \"host\", \"$1\", \"host\", \"(.*?)\\\\.(ideabubble\\\\.net|sensestack\\\\.ie)\")",
+          "expr": "label_replace(phpfpm_listen_queue_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\", pool!=\"\"}, \"host\", \"$1\", \"host\", \"(.*?)\\\\.(ideabubble\\\\.net|sensestack\\\\.ie)\")",
           "legendFormat": "{{host}} {{pool}}",
           "range": true,
           "instant": false,
@@ -1106,7 +1106,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "label_replace(phpfpm_conns_per_sec_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\"}, \"host\", \"$1\", \"host\", \"(.*?)\\\\.(ideabubble\\\\.net|sensestack\\\\.ie)\")",
+          "expr": "label_replace(phpfpm_conns_per_sec_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\", pool!=\"\"}, \"host\", \"$1\", \"host\", \"(.*?)\\\\.(ideabubble\\\\.net|sensestack\\\\.ie)\")",
           "legendFormat": "{{host}} {{pool}}",
           "range": true,
           "instant": false,
@@ -1176,7 +1176,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "label_replace(increase(phpfpm_max_children_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\"}[5m]), \"host\", \"$1\", \"host\", \"(.*?)\\\\.(ideabubble\\\\.net|sensestack\\\\.ie)\")",
+          "expr": "label_replace(increase(phpfpm_max_children_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\", pool!=\"\"}[5m]), \"host\", \"$1\", \"host\", \"(.*?)\\\\.(ideabubble\\\\.net|sensestack\\\\.ie)\")",
           "legendFormat": "{{host}} {{pool}} max children",
           "range": true,
           "instant": false,
@@ -1188,7 +1188,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "label_replace(increase(phpfpm_slow_request_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\"}[5m]), \"host\", \"$1\", \"host\", \"(.*?)\\\\.(ideabubble\\\\.net|sensestack\\\\.ie)\")",
+          "expr": "label_replace(increase(phpfpm_slow_request_value{group=\"$group\", host=~\"$host\", pool=~\"$pool\", pool!=\"\"}[5m]), \"host\", \"$1\", \"host\", \"(.*?)\\\\.(ideabubble\\\\.net|sensestack\\\\.ie)\")",
           "legendFormat": "{{host}} {{pool}} slow",
           "range": true,
           "instant": false,
