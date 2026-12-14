@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 
 DS = {"type": "prometheus", "uid": "${datasource}"}
-SEL = 'group="$group", host=~"$host", pool=~"$pool"'
+SEL = 'group="$group", host=~"$host", pool=~"$pool", pool!=""'
 SHORT = '"host", "$1", "host", "(.*?)\\\\.(ideabubble\\\\.net|sensestack\\\\.ie)"'
 
 _id = 0
@@ -155,11 +155,11 @@ def build():
                 {"id": "custom.cellOptions", "value": {"type": "color-background", "mode": "basic"}}]},
             {"matcher": {"id": "byName", "options": "Idle"}, "properties": [
                 {"id": "thresholds", "value": {"mode": "absolute", "steps": [
-                    {"color": "red", "value": None}, {"color": "transparent", "value": 1}]}},
+                    {"color": "red", "value": None}, {"color": "text", "value": 1}]}},
                 {"id": "custom.cellOptions", "value": {"type": "color-text"}}]},
             {"matcher": {"id": "byRegexp", "options": "Queued|Max children reached.*"}, "properties": [
                 {"id": "thresholds", "value": {"mode": "absolute", "steps": [
-                    {"color": "transparent", "value": None}, {"color": "red", "value": 1}]}},
+                    {"color": "text", "value": None}, {"color": "red", "value": 1}]}},
                 {"id": "custom.cellOptions", "value": {"type": "color-text"}}]},
         ]},
         "options": {"showHeader": True, "cellHeight": "sm"},
