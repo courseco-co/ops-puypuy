@@ -168,3 +168,13 @@ def test_unreachable_pool_reports_down_not_zero_workers(check):
 def test_tag_values_safe_for_line_protocol(check):
     assert check.tag('my pool,a=b') == 'my_pool_a_b'
     assert check.tag('') == 'unknown'
+
+
+def test_failed_read_keeps_pool_and_pm_labels(check, monkeypatch):
+    """One failed read must land on the same series, not a new pm=unknown one."""
+    import lib.commonclient
+    check.Check().runcheck()  # www read ok: pm=dynamic
+    monkeypatch.setattr(lib.commonclient, 'httpget', lambda name, url, auth=None: None)
+    rows = check.Check().runcheck()
+    www = [r for r in rows if r['extra_tag']['pool'] == 'www']
+    assert [(r['name'], r['value'], r['extra_tag']['pm']) for r in www] == [('phpfpm_up', 0, 'dynamic')]
