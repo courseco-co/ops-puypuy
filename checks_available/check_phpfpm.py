@@ -60,6 +60,7 @@ FIELDS = (
 )
 
 _last_pool = {}  # section -> pool name, so a failed read keeps the same pool label
+_last_pm = {}  # section -> process manager, so a failed read stays on the same series
 
 _TAG_UNSAFE = re.compile(r'[^A-Za-z0-9_.\-]')
 
@@ -127,7 +128,10 @@ class Check(lib.basecheck.CheckBase):
         status = parse_status(body) if body else {}
         pool = tag(name_override or status.get('pool') or _last_pool.get(section) or section)
         _last_pool[section] = pool
-        tags = {'pool': pool, 'pm': tag(status.get('process manager', 'unknown'))}
+        pm = tag(status.get('process manager') or _last_pm.get(section) or 'unknown')
+        if status.get('process manager'):
+            _last_pm[section] = pm
+        tags = {'pool': pool, 'pm': pm}
 
         if not status or 'accepted conn' not in status:
             lib.puylogger.print_message('%s %s: no PHP-FPM status from %s' % (__name__, section, url))
