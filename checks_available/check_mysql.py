@@ -28,6 +28,7 @@ except:
 mysql_host = lib.getconfig.getparam('MySQL', 'host')
 mysql_user = lib.getconfig.getparam('MySQL', 'user')
 mysql_pass = lib.getconfig.getparam('MySQL', 'pass')
+mysql_port = int(lib.getconfig.getparam('MySQL', 'port'))
 
 advanced = lib.getconfig.getparam('MySQL', 'custom')
 check_type = 'mysql'
@@ -40,7 +41,7 @@ class Check(lib.basecheck.CheckBase):
 
     def precheck(self):
         try:
-            db = mysqldriver.connect(host=mysql_host, user=mysql_user, passwd=mysql_pass, )
+            db = mysqldriver.connect(host=mysql_host, user=mysql_user, passwd=mysql_pass, port=mysql_port, )
             cur = db.cursor()
             cur.execute("SHOW GLOBAL STATUS WHERE Variable_name='Connections'"
                         "OR Variable_name='Com_select' "
